@@ -33,11 +33,42 @@ jobs:
           mkdir -p android/app/src/main/kotlin/com/habitgrid/habit_grid
           cp -r android_overlay/kotlin/com/habitgrid/habit_grid/* android/app/src/main/kotlin/com/habitgrid/habit_grid/
           cp -r android_overlay/res/* android/app/src/main/res/
-          MANIFEST="android/app/src/main/AndroidManifest.xml"
-          sed -i 's/android:label="habit_grid"/android:label="HabitGrid"/g' "$MANIFEST"
-          sed -i 's/<application/<application android:roundIcon="@mipmap\/ic_launcher_round"/' "$MANIFEST"
-          perl -0777 -i -pe 's|<manifest([^>]*)>|<manifest$1>\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />|' "$MANIFEST"
-          perl -0777 -i -pe 's|</application>|        <receiver android:name=".HabitReminderReceiver" android:exported="false" />\n        <receiver android:name=".BootReceiver" android:exported="true">\n            <intent-filter>\n                <action android:name="android.intent.action.BOOT_COMPLETED" />\n                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />\n                <action android:name="android.intent.action.TIME_SET" />\n                <action android:name="android.intent.action.TIMEZONE_CHANGED" />\n            </intent-filter>\n        </receiver>\n        <receiver android:name=".TodayWidgetProvider" android:exported="true" android:label="@string/widget_today_label">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_today_info" />\n        </receiver>\n        <receiver android:name=".HeatmapWidgetProvider" android:exported="true" android:label="@string/widget_heatmap_label">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_heatmap_info" />\n        </receiver>\n    </application>|' "$MANIFEST"
+          python3 - android/app/src/main/AndroidManifest.xml <<'PY'
+          import re, sys
+          path = sys.argv[1]
+          txt = open(path, encoding="utf-8").read()
+          txt = txt.replace('android:label="habit_grid"', 'android:label="HabitGrid"')
+          if 'android:roundIcon=' not in txt:
+              txt = txt.replace('<application', '<application android:roundIcon="@mipmap/ic_launcher_round"', 1)
+          perms = '''    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+              <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+              <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />'''
+          txt = re.sub(r'(<manifest[^>]*>)', r'\1\n' + perms, txt, count=1)
+          receivers = '''        <receiver android:name=".HabitReminderReceiver" android:exported="false" />
+                  <receiver android:name=".BootReceiver" android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.BOOT_COMPLETED" />
+                          <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                          <action android:name="android.intent.action.TIME_SET" />
+                          <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                      </intent-filter>
+                  </receiver>
+                  <receiver android:name=".TodayWidgetProvider" android:exported="true" android:label="@string/widget_today_label">
+                      <intent-filter>
+                          <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                      </intent-filter>
+                      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_today_info" />
+                  </receiver>
+                  <receiver android:name=".HeatmapWidgetProvider" android:exported="true" android:label="@string/widget_heatmap_label">
+                      <intent-filter>
+                          <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                      </intent-filter>
+                      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_heatmap_info" />
+                  </receiver>
+              </application>'''
+          txt = txt.replace('</application>', receivers, 1)
+          open(path, "w", encoding="utf-8").write(txt)
+          PY
 
       - name: Instalar dependencias de Dart/Flutter
         run: flutter pub get
