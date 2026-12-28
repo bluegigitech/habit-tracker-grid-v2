@@ -1,0 +1,61 @@
+name: Compilar APK de HabitGrid v2
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    name: Generar APK Release para Android
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configurar Flutter (canal estable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Generar estructura nativa de Android y aplicar overlay HabitGrid v2
+        run: |
+          flutter create . --platforms=android -a kotlin --org com.habitgrid --project-name habit_grid
+          rm -f test/widget_test.dart
+          mkdir -p android/app/src/main/kotlin/com/habitgrid/habit_grid
+          cp -r android_overlay/kotlin/com/habitgrid/habit_grid/* android/app/src/main/kotlin/com/habitgrid/habit_grid/
+          cp -r android_overlay/res/* android/app/src/main/res/
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          sed -i 's/android:label="habit_grid"/android:label="HabitGrid"/g' "$MANIFEST"
+          sed -i 's/<application/<application android:roundIcon="@mipmap\/ic_launcher_round"/' "$MANIFEST"
+          perl -0777 -i -pe 's|<manifest([^>]*)>|<manifest$1>\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />|' "$MANIFEST"
+          perl -0777 -i -pe 's|</application>|        <receiver android:name=".HabitReminderReceiver" android:exported="false" />\n        <receiver android:name=".BootReceiver" android:exported="true">\n            <intent-filter>\n                <action android:name="android.intent.action.BOOT_COMPLETED" />\n                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />\n                <action android:name="android.intent.action.TIME_SET" />\n                <action android:name="android.intent.action.TIMEZONE_CHANGED" />\n            </intent-filter>\n        </receiver>\n        <receiver android:name=".TodayWidgetProvider" android:exported="true" android:label="@string/widget_today_label">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_today_info" />\n        </receiver>\n        <receiver android:name=".HeatmapWidgetProvider" android:exported="true" android:label="@string/widget_heatmap_label">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_heatmap_info" />\n        </receiver>\n    </application>|' "$MANIFEST"
+
+      - name: Instalar dependencias de Dart/Flutter
+        run: flutter pub get
+
+      - name: Verificar calidad del código y pruebas unitarias
+        run: |
+          flutter analyze --no-fatal-infos
+          flutter test
+
+      - name: Compilar APK Release (optimizado)
+        run: flutter build apk --release
+
+      - name: Renombrar APK final
+        run: cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/HabitGrid-release.apk
+
+      - name: Subir APK descargable (Artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: HabitGrid-APK
+          path: build/app/outputs/flutter-apk/HabitGrid-release.apk
+          retention-days: 30
