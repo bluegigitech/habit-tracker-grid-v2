@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_today_label">HabitGrid · Hoy</string>
+    <string name="widget_today_desc">Lista tus hábitos activos con racha y botón rápido para marcar hoy.</string>
+    <string name="widget_heatmap_label">HabitGrid · Cuadrícula</string>
+    <string name="widget_heatmap_desc">Mapa de calor de 16 semanas de tu hábito destacado.</string>
+</resources>

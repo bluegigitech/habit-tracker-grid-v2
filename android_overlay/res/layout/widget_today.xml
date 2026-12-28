@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg_dark"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:id="@+id/today_header_area"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingBottom="6dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="HabitGrid · Hoy"
+            android:textColor="@color/habitgrid_text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/today_counter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0/0 listos"
+            android:textColor="@color/habitgrid_accent"
+            android:textSize="11.5sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/today_next_btn"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/widget_nav_bg"
+            android:padding="3dp"
+            android:src="@drawable/ic_widget_next"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/today_empty"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="Abre HabitGrid para crear tu primer hábito"
+        android:textColor="@color/habitgrid_text_secondary"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
+    <!-- Fila 0 -->
+    <LinearLayout android:id="@+id/today_row_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:background="@drawable/widget_row_bg" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="5dp" android:paddingBottom="5dp">
+        <FrameLayout android:layout_width="24dp" android:layout_height="24dp">
+            <ImageView android:id="@+id/today_badge_0" android:layout_width="match_parent" android:layout_height="match_parent" />
+            <TextView android:id="@+id/today_emoji_0" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:textSize="12sp" />
+        </FrameLayout>
+        <TextView android:id="@+id/today_name_0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textColor="@color/habitgrid_text_primary" android:textSize="12.5sp" android:textStyle="bold" />
+        <TextView android:id="@+id/today_streak_0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:textSize="11sp" android:textStyle="bold" />
+        <ImageView android:id="@+id/today_check_0" android:layout_width="26dp" android:layout_height="26dp" />
+    </LinearLayout>
+
+    <!-- Fila 1 -->
+    <LinearLayout android:id="@+id/today_row_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:background="@drawable/widget_row_bg" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="5dp" android:paddingBottom="5dp">
+        <FrameLayout android:layout_width="24dp" android:layout_height="24dp">
+            <ImageView android:id="@+id/today_badge_1" android:layout_width="match_parent" android:layout_height="match_parent" />
+            <TextView android:id="@+id/today_emoji_1" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:textSize="12sp" />
+        </FrameLayout>
+        <TextView android:id="@+id/today_name_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textColor="@color/habitgrid_text_primary" android:textSize="12.5sp" android:textStyle="bold" />
+        <TextView android:id="@+id/today_streak_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:textSize="11sp" android:textStyle="bold" />
+        <ImageView android:id="@+id/today_check_1" android:layout_width="26dp" android:layout_height="26dp" />
+    </LinearLayout>
+
+    <!-- Fila 2 -->
+    <LinearLayout android:id="@+id/today_row_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:background="@drawable/widget_row_bg" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="5dp" android:paddingBottom="5dp">
+        <FrameLayout android:layout_width="24dp" android:layout_height="24dp">
+            <ImageView android:id="@+id/today_badge_2" android:layout_width="match_parent" android:layout_height="match_parent" />
+            <TextView android:id="@+id/today_emoji_2" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:textSize="12sp" />
+        </FrameLayout>
+        <TextView android:id="@+id/today_name_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textColor="@color/habitgrid_text_primary" android:textSize="12.5sp" android:textStyle="bold" />
+        <TextView android:id="@+id/today_streak_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:textSize="11sp" android:textStyle="bold" />
+        <ImageView android:id="@+id/today_check_2" android:layout_width="26dp" android:layout_height="26dp" />
+    </LinearLayout>
+
+    <!-- Fila 3 -->
+    <LinearLayout android:id="@+id/today_row_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:background="@drawable/widget_row_bg" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="5dp" android:paddingBottom="5dp">
+        <FrameLayout android:layout_width="24dp" android:layout_height="24dp">
+            <ImageView android:id="@+id/today_badge_3" android:layout_width="match_parent" android:layout_height="match_parent" />
+            <TextView android:id="@+id/today_emoji_3" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:textSize="12sp" />
+        </FrameLayout>
+        <TextView android:id="@+id/today_name_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textColor="@color/habitgrid_text_primary" android:textSize="12.5sp" android:textStyle="bold" />
+        <TextView android:id="@+id/today_streak_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:textSize="11sp" android:textStyle="bold" />
+        <ImageView android:id="@+id/today_check_3" android:layout_width="26dp" android:layout_height="26dp" />
+    </LinearLayout>
+
+    <!-- Fila 4 -->
+    <LinearLayout android:id="@+id/today_row_4" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:background="@drawable/widget_row_bg" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="5dp" android:paddingBottom="5dp">
+        <FrameLayout android:layout_width="24dp" android:layout_height="24dp">
+            <ImageView android:id="@+id/today_badge_4" android:layout_width="match_parent" android:layout_height="match_parent" />
+            <TextView android:id="@+id/today_emoji_4" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:textSize="12sp" />
+        </FrameLayout>
+        <TextView android:id="@+id/today_name_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textColor="@color/habitgrid_text_primary" android:textSize="12.5sp" android:textStyle="bold" />
+        <TextView android:id="@+id/today_streak_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:textSize="11sp" android:textStyle="bold" />
+        <ImageView android:id="@+id/today_check_4" android:layout_width="26dp" android:layout_height="26dp" />
+    </LinearLayout>
+</LinearLayout>
