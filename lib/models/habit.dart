@@ -229,11 +229,12 @@ class Habit {
       };
 
   factory Habit.fromJson(Map<String, dynamic> json) {
-    final rawEntries = (json['entries'] as Map<String, dynamic>?) ?? {};
+    final rawEntries = (json['entries'] is Map? json['entries'] as Map : const {};;
     final parsedEntries = <String, DayEntry>{};
     rawEntries.forEach((k, v) {
-      if (v is Map<String, dynamic>) {
-        parsedEntries[k] = DayEntry.fromJson(v);
+      if (v is Map) {
+        parsedEntries[k.toString()] =
+          DayEntry.fromJson(Map<String, dynamic>.from(v));
       }
     });
 
